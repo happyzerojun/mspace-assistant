@@ -19,15 +19,15 @@
 
 | 모듈 | 포트 | 하는 일 |
 |---|---|---|
-| `mcp-server` | 8090 | MCP 도구 12개(`/mcp`), 확인 토큰 저장과 실행(`POST /api/confirmations/{token}`), 입실 번호 중계, 시간표 저장 |
+| `mcp-server` | 8090 | MCP 조회 도구와 예약·변경 도구(`/mcp`), 확인 토큰 저장과 실행(`POST /api/confirmations/{token}`), 입실 번호 중계, 시간표 저장 |
 | `agent` | 8091 | 채팅 접수와 결과 조회, 에이전트 반복(도구 호출 최대 8번), 확인·시간표·비서 성향·브리핑 API, 대화 기억 |
 
-### MCP 도구 12개
+### MCP 도구
 
 | 종류 | 도구 |
 |---|---|
-| 읽기 7 | `find_available_rooms`, `room_status`, `my_reservations`, `show_access_code`, `usage_rules`, `my_schedule`, `week_plan` |
-| 쓰기 5 | `create_reservation`, `start_now_reservation`, `cancel_reservation`, `checkout_reservation`, `continue_reservation` |
+| 조회 | `find_available_rooms`, `room_status`, `my_reservations`, `show_access_code`, `usage_rules`, `my_schedule`, `week_plan` |
+| 예약·변경 | `create_reservation`, `start_now_reservation`, `cancel_reservation`, `checkout_reservation`, `continue_reservation` |
 
 - 입력과 출력은 [도구 명세](docs/도구-명세.md)에 있습니다.
 - 시각은 서울 시간 ISO-8601(`+09:00`)입니다.
@@ -177,7 +177,7 @@ EVAL_MODELS=gemini:gemini-3.5-flash-lite \
 
 ## 📋 문서
 
-- [도구 명세](docs/도구-명세.md) : 도구 12개의 입력·출력과 core API
+- [도구 명세](docs/도구-명세.md) : 도구의 입력·출력과 core API
 - [설계](docs/설계.md) : MCP 서버 구현 방식, 쓰기 확인 두 단계, 에이전트 반복
 - [일정](docs/일정.md) · [회의 기록](docs/meetings/README.md) · [트러블슈팅](docs/트러블슈팅.md)
 - [모델·지시문 평가](scripts/eval/README.md) · [성공률 측정](scripts/measure/README.md) · [시연 리허설](scripts/rehearsal/README.md)
