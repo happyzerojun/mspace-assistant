@@ -1,4 +1,5 @@
 <div align="center">
+  <img width="160" height="160" alt="오디 비서 캐릭터" src="images/logo.png" />
   <h1>mspace-assistant</h1>
   <p><strong>"내일 수업 끝나고 빈방 잡아 줘"를 실제 예약으로 바꾸는 AI 비서입니다.</strong></p>
   <p>조선대학교 IT융합대학 M-SPACE 예약 서비스(오디)의 비서 부분입니다.<br/>
@@ -6,7 +7,7 @@
   <p>개발 기간 : 2026.10.30 ~ 2026.11.13 (커밋 기록 기준, 11/13 기능 동결)</p>
 </div>
 
-## 📖 개요
+## 개요
 
 학생이 말로 요청하면 에이전트가 도구를 이어 불러 빈 방을 찾고 예약안을 만듭니다. 예약·취소·퇴실·연장 같은 쓰기는 학생이 확인 카드의 버튼을 누른 뒤에만 실행합니다.
 
@@ -15,7 +16,7 @@
 - 학번, 전화번호, 6자리 입실 번호는 모델(Gemini)로 보내지 않습니다.
 - 모델은 어댑터 구조로 Gemini와 로컬 Ollama를 바꿔 끼웁니다(`LLM_PROVIDER=gemini|ollama`).
 
-## ✨ 구성
+## 구성
 
 | 모듈 | 포트 | 하는 일 |
 |---|---|---|
@@ -84,7 +85,7 @@ sequenceDiagram
 - 확인 토큰을 core의 `Idempotency-Key`로 씁니다. 같은 확인을 다시 보내도 예약은 한 건만 생깁니다.
 - 겹침 판정은 core의 DB 제약이 최종입니다. 비서의 빈 시간 조회는 보여 주기용입니다.
 
-## 💻 Tech Stacks
+## Tech Stacks
 
 | 구분 | 기술 스택 |
 |---|---|
@@ -94,7 +95,7 @@ sequenceDiagram
 | **테스트** | ![JUnit5](https://img.shields.io/badge/JUnit5-25A162?style=flat&logo=junit5&logoColor=white) ![WireMock](https://img.shields.io/badge/WireMock-1D1D1D?style=flat) ![JaCoCo](https://img.shields.io/badge/JaCoCo-C21325?style=flat) |
 | **Infrastructure** | ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white) ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat&logo=githubactions&logoColor=white) ![GHCR](https://img.shields.io/badge/GHCR-181717?style=flat&logo=github&logoColor=white) ![SonarQube](https://img.shields.io/badge/SonarQube-126ED3?style=flat&logo=sonarqubeserver&logoColor=white) ![CodeRabbit](https://img.shields.io/badge/CodeRabbit-FF570A?style=flat&logo=coderabbit&logoColor=white) |
 
-## 🗂 디렉터리 구조
+## 디렉터리 구조
 
 ```
 mcp-server/   MCP 서버 (Spring AI MCP, 포트와 어댑터 구조)
@@ -112,13 +113,15 @@ Dockerfile       MODULE 값만 바꿔 mcp-server와 agent 이미지를 각각 �
 .github/workflows/  ci.yml(빌드·테스트·Sonar), deploy.yml(이미지 빌드·배포)
 ```
 
-## 🚀 실행 방법
+## 실행 방법
 
 필요한 것은 JDK 21입니다. Maven Wrapper(`mvnw`)가 있습니다.
 
 ```bash
 ./mvnw -B verify    # 전체 테스트 (core와 Gemini는 가짜 서버)
 ```
+
+2026-11-25 로컬 실행 결과는 mcp-server 142건, agent 194건(2건 건너뜀), 실패 0건입니다.
 
 서버 두 개는 셸을 차지하므로 터미널을 나눠 띄웁니다. `local` 프로필에서는 임시 헤더 `X-User-Id`를 쓰고, core도 `MSPACE_DEV_HEADER=true`로 띄워야 합니다.
 
@@ -147,7 +150,7 @@ curl localhost:8091/api/agent/chat/<jobId> -H 'X-User-Id: 1'
 - 이미지는 `docker build --build-arg MODULE=mcp-server .`, `--build-arg MODULE=agent .`로 각각 만듭니다.
 - 확인 토큰은 mcp-server 메모리에 둡니다. agent의 채팅 작업 결과도 메모리에 둡니다. 두 모듈 모두 한 대 기준입니다.
 
-## 📊 평가
+## 평가
 
 같은 질문 세트를 진짜 `AgentLoop`와 가짜 도구에 돌려 모델과 지시문을 점수로 비교합니다. core, Redis, 로그인이 필요 없습니다.
 
@@ -175,7 +178,7 @@ EVAL_MODELS=gemini:gemini-3.5-flash-lite \
 - 모델 키가 필요한 실행은 `EVAL_MODELS`가 있을 때만 돕니다. CI는 `ModelEvalTest`로 채점기만 가짜 모델로 검사합니다.
 - 배포된 agent와 진짜 core를 거치는 성공률 측정은 `scripts/measure`, 가짜 모델 리허설은 `scripts/rehearsal`입니다.
 
-## 📋 문서
+## 문서
 
 - [도구 명세](docs/도구-명세.md) : 도구의 입력·출력과 core API
 - [설계](docs/설계.md) : MCP 서버 구현 방식, 쓰기 확인 두 단계, 에이전트 반복
