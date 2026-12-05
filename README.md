@@ -5,7 +5,14 @@
   <p>조선대학교 IT융합대학 M-SPACE 예약 서비스(오디)의 비서 부분입니다.<br/>
   Spring AI MCP 서버와 대화 에이전트로 구성하고, 예약 규칙과 권한은 예약 코어(mspace-core)가 판단합니다.</p>
   <p>개발 기간 : 2026.10.30 ~ 2026.11.13 (커밋 기록 기준, 11/13 기능 동결)</p>
+  <p><a href="https://github.com/happyzerojun/mspace-assistant/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/happyzerojun/mspace-assistant/actions/workflows/ci.yml/badge.svg" /></a> <img alt="tests" src="https://img.shields.io/badge/tests-336_passed-brightgreen" /></p>
 </div>
+
+## 🎯 한눈에 보기
+
+- **문제**: 학생은 "내일 수업 끝나고 빈방 잡아 줘"처럼 말하는데, 모델에게 예약을 맡기면 틀린 방·시각으로 예약하거나 개인정보가 외부 AI로 나갈 수 있다.
+- **해결**: 모델은 어떤 도구를 부를지까지만 정하고, 예약·취소 같은 쓰기는 학생이 확인 카드 버튼을 누른 뒤 본인 토큰으로 core에 보낸다. 학번·전화번호·입실 번호는 모델로 보내지 않는다.
+- **증거**: 질문 43개 × 2회 평가에서 gemini-3.5-flash-lite + 지시문 v4d가 98.5점, 심각 오류 0건. 테스트는 mcp-server 142건, agent 194건(2건 건너뜀) 통과.
 
 ## 개요
 
