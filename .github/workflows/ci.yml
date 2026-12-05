@@ -4,9 +4,9 @@ name: CI
 
 on:
   pull_request:
-    branches: [develop, main]
+    branches: [develop, main, eval/ollama-7b]
   push:
-    branches: [develop, main]
+    branches: [develop, main, eval/ollama-7b]   # eval/ollama-7b: 이 저장소의 기본 브랜치 (README 배지용)
 
 # 같은 PR에 커밋을 연달아 올리면 이전 실행은 취소하고 최신 것만 돌린다
 concurrency:
