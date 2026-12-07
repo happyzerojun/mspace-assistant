@@ -19,8 +19,12 @@ public final class PrivacyMask {
     /** 국가 번호(+82, +82-(0)) 붙은 일반 전화. 한 식으로 쓰면 정규식이 너무 복잡해져 둘로 나눈다 */
     private static final Pattern LANDLINE_INTL = Pattern.compile("(?<!\\d)\\+82[-\\s.]?(?:\\(0\\)[-\\s.]?)?" + LANDLINE_REST);
 
-    /** 입실 번호 6자리. 학생이 "482913 맞아?"처럼 채팅에 적어도 외부 AI로 보내지 않는다 */
-    private static final Pattern ACCESS_CODE = Pattern.compile("(?<!\\d)\\d{6}(?!\\d)");
+    /**
+     * 입실 번호 6자리. 학생이 "482913 맞아?"처럼 채팅에 적어도 외부 AI로 보내지 않는다.
+     * 단, 시각의 소수 초(23:15:42<b>.482913</b>+09:00)는 뺀다. JDK Clock은 마이크로초까지 내서 확인 카드 만료 시각이
+     * 이 모양이 되고, 예전에는 "23:15:42.[입실 번호]"로 가려졌다. "시:분:초." 바로 뒤 6자리만 빼므로 다른 자리의 번호는 계속 가린다
+     */
+    private static final Pattern ACCESS_CODE = Pattern.compile("(?<!\\d)(?<!\\d:\\d{2}\\.)\\d{6}(?!\\d)");
 
     private static final String PHONE_MASK = "[전화번호]";
 

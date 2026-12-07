@@ -49,6 +49,8 @@ public final class ProposalParser {
         // 오류 결과에 실려 와도 모델로 보내지 않는다. 카드는 정상 결과에서만 만든다
         Object token = body.remove("confirmToken");
         changed |= token != null;
+        // 만료 시각은 카드(학생 화면)용이라 가리기 전 원래 값을 쓴다. 가린 값을 쓰면 시각이 "[입실 번호]"로 보일 수 있다
+        String expiresAt = String.valueOf(body.get("expiresAt"));
         changed |= maskStrings(body);
         if (isError) {
             return new Outcome(changed ? json.writeValueAsString(body) : text, true);
@@ -63,7 +65,7 @@ public final class ProposalParser {
         Object needs = body.get("needsParticipants");
         var card = new Confirmation(tool, token.toString(), String.valueOf(body.get("summary")),
                 notes instanceof List<?> l ? l.stream().map(String::valueOf).toList() : List.of(),
-                needs instanceof Number n ? n.intValue() : 0, String.valueOf(body.get("expiresAt")));
+                needs instanceof Number n ? n.intValue() : 0, expiresAt);
         body.put("confirmation", CARD_NOTE);
         return new Outcome(json.writeValueAsString(body), false, Optional.of(card));
     }
