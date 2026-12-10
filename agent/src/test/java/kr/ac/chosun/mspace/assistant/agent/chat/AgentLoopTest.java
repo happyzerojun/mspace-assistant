@@ -631,6 +631,18 @@ class AgentLoopTest {
     }
 
     @Test
+    @DisplayName("확인 카드 만료 시각에 마이크로초 6자리가 있어도 '[입실 번호]'로 가려지지 않는다 (회귀)")
+    void confirmationExpiryKeepsMicroseconds() {
+        String proposal = PROPOSAL.replace("2026-11-02T15:02:00+09:00", "2026-11-02T15:02:00.482913+09:00");
+
+        var outcome = ProposalParser.parse("create_reservation", proposal, false, JSON);
+
+        assertThat(outcome.confirmation()).get()
+                .satisfies(c -> assertThat(c.expiresAt()).isEqualTo("2026-11-02T15:02:00.482913+09:00"));
+        assertThat(outcome.json()).contains("2026-11-02T15:02:00.482913+09:00").doesNotContain("[입실 번호]");
+    }
+
+    @Test
     @DisplayName("시나리오 '입실 번호 알려 줘'(대표자): 화면 카드만 만들고 모델 입력에는 번호가 없다")
     void ownerAccessCodeBecomesCard() {
         var llm = new ScriptedLlm().then(tool("show_access_code", Map.of())).then(say("화면 카드에서 확인해 주세요"));
